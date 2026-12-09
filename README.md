@@ -38,11 +38,11 @@ _An offline-first Markdown journal connected to your own Second Brain server._
 
 ## ✨ Features
 
-- **Offline daily journal** — Instant local autosave with a syntax toolbar for tasks, dates, priorities, and links.
-- **Git synchronization** — Share the same journal across phone and desktop via a private GitHub repo with three-way merge.
-- **Self-hosted ingestion** — Triggers processing on your [Second Brain](https://github.com/jonathan-is-working/second-brain) server, queuing automatically when offline.
-- **Graph, tasks & schedule** — Browse knowledge links, summaries, tasks, activity stats, and Google Calendar on mobile.
-- **Material You & security** — Dynamic light/dark theming with access tokens encrypted in Android Keystore.
+- **Offline daily journal** - Write daily Markdown notes with instant local autosave and quick formatting buttons.
+- **Sync across devices** - Share the same journal between phone and desktop via a private GitHub repository.
+- **Automatic analysis** - Send finished notes to your [Second Brain](https://github.com/jonathan-is-working/second-brain) server, queuing automatically when offline.
+- **Tasks, graph & calendar** - Browse your knowledge links, summaries, tasks, activity stats, and Google Calendar on mobile.
+- **Light & dark themes** - Adapts to your phone theme and stores your access tokens securely on device.
 
 ---
 
@@ -72,7 +72,7 @@ Use the browser for UI development; the Android app uses native plugins for loca
 3. Expose the service over HTTPS on your private network.
 4. In **Settings → Second Brain Server**, enter the URL and token.
 
-Write your daily note and tap **Finish & analyze** — the server reads the pushed Git revision, processes the journal, and refreshes the app views. See the [server sync guide](https://github.com/jonathan-is-working/second-brain/blob/main/docs/SYNC.md) for setup details.
+Write your daily note and tap **Finish & analyze** - the server reads the pushed Git revision, processes the journal, and refreshes the app views. See the [server sync guide](https://github.com/jonathan-is-working/second-brain/blob/main/docs/SYNC.md) for setup details.
 
 ### Install on Android
 
