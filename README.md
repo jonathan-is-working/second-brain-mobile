@@ -3,110 +3,83 @@
 # 🧠 Second Brain Android
 
 **Write your daily journal. Keep your tasks, ideas, and schedule in sync.**
-_An offline-first Markdown journal connected to your own Second Brain server._
 
-[![CI](https://img.shields.io/github/actions/workflow/status/jonathan-is-working/second-brain-mobile/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/jonathan-is-working/second-brain-mobile/actions/workflows/ci.yml)
-[![Android](https://img.shields.io/badge/Android-7%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com/)
-[![React](https://img.shields.io/badge/React-19-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
-[![License](https://img.shields.io/badge/License-MIT%20%2F%20Apache--2.0-blue?style=for-the-badge)](#-license)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge)](CONTRIBUTING.md)
+[![CI](https://github.com/jonathan-is-working/second-brain-mobile/actions/workflows/ci.yml/badge.svg)](https://github.com/jonathan-is-working/second-brain-mobile/actions/workflows/ci.yml)
+[![Android 7+](https://img.shields.io/badge/Android-7%2B-3ddc84)](#install)
+[![License: MIT or Apache-2.0](https://img.shields.io/badge/license-MIT%20%2F%20Apache--2.0-blue)](#license)
 
-<p align="center">
-  <a href="#-preview">Preview</a> •
-  <a href="#-features">Features</a> •
-  <a href="#-quick-start">Quick Start</a> •
-  <a href="#%EF%B8%8F-commands">Commands</a> •
-  <a href="#-contributing">Contributing</a> •
-  <a href="#-license">License</a>
-</p>
+An offline-first Markdown journal for Android, connected to your own [Second Brain](https://github.com/jonathan-is-working/second-brain) server.
+The app's interface is in French.
+
+<img src="assets/screenshots/daily-light.png" alt="Daily journal editor, light theme" width="240"> <img src="assets/screenshots/graph-light.png" alt="Knowledge graph, light theme" width="240"> <img src="assets/screenshots/activity-dark.png" alt="Activity grid, dark theme" width="240">
 
 </div>
 
----
+Screens show sample data.
 
-## 🖼️ Preview
+## Features
 
-<div align="center">
-  <img src="assets/screenshots/daily-light.png" width="240" alt="Daily journal editor in light theme" />
-  <img src="assets/screenshots/graph-light.png" width="240" alt="Knowledge graph in light theme" />
-  <img src="assets/screenshots/activity-dark.png" width="240" alt="Activity grid in dark theme" />
-</div>
+- **Write first, connect later.** Each day is a Markdown note that autosaves on the phone, with buttons for tasks, dates, durations and priority.
+- **One journal on phone and desktop.** Your private GitHub repository carries the notes both ways, and concurrent edits keep both versions for review.
+- **Turn a day's note into knowledge.** Tap **Terminer et analyser** and your Second Brain server processes it; the request waits in a queue while you are offline.
+- **Your whole brain in your pocket.** Browse the knowledge graph, summaries, tasks, activity stats and agenda, with Google Calendar when your server has it enabled.
 
-<p align="center"><sub>Phone-sized UI previews with sample data (light & dark themes).</sub></p>
+## Install
 
----
-
-## ✨ Features
-
-- **Offline daily journal** - Write daily Markdown notes with instant local autosave and quick formatting buttons.
-- **Sync across devices** - Share the same journal between phone and desktop via a private GitHub repository.
-- **Automatic analysis** - Send finished notes to your [Second Brain](https://github.com/jonathan-is-working/second-brain) server, queuing automatically when offline.
-- **Tasks, graph & calendar** - Browse your knowledge links, summaries, tasks, activity stats, and Google Calendar on mobile.
-- **Light & dark themes** - Adapts to your phone theme and stores your access tokens securely on device.
-
----
-
-## 🚀 Quick Start
-
-**Prerequisites:** Node.js ≥ 24 for web development, plus JDK 21 and Android SDK 36 to build the APK.
+You need Node.js 24 or later. Building the APK also needs JDK 21, Android SDK 36 and `adb`. The app runs on Android 7 or later.
 
 ```sh
 git clone https://github.com/jonathan-is-working/second-brain-mobile.git
 cd second-brain-mobile
 npm ci
-npm run dev
+scripts/android-debug.sh
 ```
 
-Use the browser for UI development; the Android app uses native plugins for local storage and system integrations.
+The script builds the debug APK, installs it on the connected device or emulator, and launches it.
 
-### Connect the journal
+`scripts/android-release.sh` builds a signed release APK with your own signing configuration. Keys stay outside the repository; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-1. On the machine hosting Second Brain, initialize a private repo with `sb sync init <repo-url>`.
-2. Create a fine-grained GitHub token scoped to that repo with **Contents → Read and write**.
-3. In the app, enter `owner/repo` and the token, then tap **Connect**.
+To work on the interface in a browser, run `npm run dev`. The Android app uses native plugins for storage and system integration, and the browser keeps tokens only for the session.
 
-### Connect the server
+## Connect your journal
+
+1. On the machine that hosts Second Brain, initialize a private repository with `sb sync init <REPO_URL>`.
+2. Create a fine-grained GitHub token limited to that repository, with **Contents** set to **Read and write**.
+3. In the app, enter `owner/repo` and the token, then tap **Connecter**.
+
+The app encrypts the token with a key held in the Android Keystore.
+
+## Connect your server
 
 1. On your always-on host, configure your `sb` vault and analysis provider.
 2. Start `sb serve` with a random `SB_API_TOKEN` of at least 24 characters.
 3. Expose the service over HTTPS on your private network.
-4. In **Settings → Second Brain Server**, enter the URL and token.
+4. In the app, open **Réglages**, find **Serveur Second Brain**, and enter the URL and token.
 
-Write your daily note and tap **Finish & analyze** - the server reads the pushed Git revision, processes the journal, and refreshes the app views. See the [server sync guide](https://github.com/jonathan-is-working/second-brain/blob/main/docs/SYNC.md) for setup details.
+Write your daily note and tap **Terminer et analyser**. The server reads the pushed Git revision, processes the journal, and the app views refresh. The [server sync guide](https://github.com/jonathan-is-working/second-brain/blob/main/docs/SYNC.md) covers the setup.
 
-### Install on Android
+## Commands
 
-- `scripts/android-debug.sh` builds, installs, and launches the debug APK on a connected device or emulator via ADB.
-- `scripts/android-release.sh` builds a signed release APK using your local signing configuration (signing keys stay outside the repo; see [CONTRIBUTING.md](CONTRIBUTING.md)).
-
----
-
-## ⌨️ Commands
-
-| Command | Description |
+| Command | What it does |
 | :--- | :--- |
 | `npm run dev` | Start the Vite development server |
-| `npm run lint` | Run Oxlint checks |
-| `npm test` | Run local unit tests |
-| `npm run build` | Type-check and build the web bundle |
+| `npm run lint` | Run Oxlint |
+| `npm test` | Run the unit tests |
+| `npm run build` | Typecheck and build the web bundle |
 | `npm run preview` | Preview the production web build |
-| `npx cap sync android` | Copy the web bundle and sync Capacitor Android plugins |
-| `scripts/android-debug.sh` | Build and install the debug APK |
+| `npx cap sync android` | Copy the web bundle and sync the Capacitor plugins |
+| `scripts/android-debug.sh` | Build, install and launch the debug APK |
 | `scripts/android-release.sh` | Build a signed release APK |
 
----
+## Contributing
 
-## 🤝 Contributing
+Issues and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) has the local checks, conventions and bug-reporting guidelines.
 
-Issues and pull requests are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks, conventions, and bug-reporting guidelines.
+## License
 
----
+[MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
 
-## 📜 License
-
-Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at your option.
-
-| Bundled Asset | License |
+| Bundled asset | License |
 | :--- | :--- |
 | Google Sans Flex | [SIL Open Font License 1.1](public/licenses/google-sans-flex-OFL.txt) |
 | Material Symbols Rounded | [Apache-2.0](public/licenses/material-symbols-Apache-2.0.txt) |
